@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/discourse-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/discourse-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/discourse-steps) · [GitHub](https://github.com/webship/discourse-steps) · [Issues](https://github.com/webship/discourse-steps/issues) · [Releases](https://github.com/webship/discourse-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/discourse-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing a Discourse forum, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation
 harness built on Playwright and Cucumber-js.
@@ -269,8 +273,12 @@ cover it).
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/discourse-steps
+npm install --save-dev webship-js @webship-js/discourse-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-discourse`](https://webship.co/docs/webship-workspace/1.0.x/plugins/discourse) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-discourse#install).
 
 ## How the steps find things and wait
 
@@ -312,6 +320,19 @@ npm install --save-dev @webship-js/discourse-steps
 - **Failures say what was found.** `Post #2 is by moderator, not member.`,
   `The topic list does not show "…". It shows "…", "…".`, with a hint on where to
   look.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Discourse (the build makes them with its own tools).
+
+| User | Role in Discourse | What they can do |
+| --- | --- | --- |
+| `administrator` | admin | Everything |
+| `moderator` | moderator | Moderates posts and users |
+| `member` | trust level 2 (member) | Replies, likes, messages |
+| `newuser` | trust level 0 (new user) | Limited new account |
+
+Roles as Discourse documents them: https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/
 
 ## Accounts
 
@@ -552,7 +573,6 @@ Text, links, buttons, the status code of a page and the accessibility checks are
 - `Given "moderator" replied to the topic "A topic the suite reads today" with "A reply of the moderator for the suite."`
 - `Given there is no topic "A topic the member writes today"`
 - `Then there should be a topic "A topic the member writes today"`
-
 
 ## Phrases shared with other packs
 
